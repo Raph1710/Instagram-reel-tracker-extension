@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reel Tracker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #fafafa;
+      color: #262626;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+      color: white;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .container {
+      padding: 16px;
+    }
+
+    /* Search Section */
+    .search-section {
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dbdbdb;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: #833ab4;
+    }
+
+    .search-input::placeholder {
+      color: #8e8e8e;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid #dbdbdb;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #833ab4;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #8e8e8e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Recent Reels Section */
+    .reels-section {
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #262626;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .view-all {
+      font-size: 12px;
+      color: #833ab4;
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .view-all:hover {
+      text-decoration: underline;
+    }
+
+    .reel-list {
+      background: white;
+      border: 1px solid #dbdbdb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .reel-item {
+      padding: 12px;
+      border-bottom: 1px solid #efefef;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .reel-item:last-child {
+      border-bottom: none;
+    }
+
+    .reel-item:hover {
+      background-color: #fafafa;
+    }
+
+    .reel-creator {
+      font-size: 13px;
+      font-weight: 600;
+      color: #262626;
+      margin-bottom: 4px;
+    }
+
+    .reel-caption {
+      font-size: 12px;
+      color: #8e8e8e;
+      margin-bottom: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .reel-time {
+      font-size: 11px;
+      color: #8e8e8e;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #8e8e8e;
+    }
+
+    .empty-state svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 12px;
+      opacity: 0.3;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 24px;
+      color: #8e8e8e;
+      font-size: 13px;
+    }
+
+    .footer {
+      padding: 12px 16px;
+      background: white;
+      border-top: 1px solid #dbdbdb;
+      text-align: center;
+    }
+
+    .open-dashboard-btn {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .open-dashboard-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎬 Reel Tracker</h1>
+    <p>Track your Instagram Reels</p>
+  </div>
+
+  <div class="container">
+    <!-- Search Section -->
+    <div class="search-section">
+      <input 
+        type="text" 
+        id="searchInput" 
+        class="search-input" 
+        placeholder="Search reels by creator, caption, or hashtag..."
+      >
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+      <div class="stat-card">
+        <div class="stat-value" id="todayCount">0</div>
+        <div class="stat-label">Watched Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="weekCount">0</div>
+        <div class="stat-label">This Week</div>
+      </div>
+    </div>
+
+    <!-- Recent Reels Section -->
+    <div class="reels-section">
+      <div class="section-title">
+        <span>Last Watched Reels</span>
+        <a href="#" class="view-all" id="viewAllBtn">View All</a>
+      </div>
+      <div class="reel-list" id="reelList">
+        <!-- Reels will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="open-dashboard-btn" id="openDashboardBtn">
+      Open Full Dashboard
+    </button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
